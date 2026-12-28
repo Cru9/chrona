@@ -3,6 +3,15 @@
 Todos los cambios relevantes de **Chrona** se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-28
+
+### Cambiado
+- Empaquetado de Windows migrado de `--onefile` (ejecutable autodescomprimible) a formato portátil **`--onedir`** comprimido en **`Chrona-Windows-x64.zip`**, logrando un arranque mucho más rápido y reduciendo drásticamente los falsos positivos en antivirus y navegadores.
+- Botón de descarga directa a la última versión añadido en `README.md` y `README.en.md`.
+
+### Corregido
+- Parámetro lambda renombrado en `TimersPanel` para cumplir con la regla `Ruff E741`.
+
 ## [1.0.0] - 2026-12-28
 
 ### Añadido

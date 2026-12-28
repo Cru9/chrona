@@ -8,12 +8,12 @@
 - **Sin conexiones de red** (`PySide6.QtNetwork` incluso está excluido explícitamente en `chrona.spec`).
 - Tus ajustes e historial de estudio se almacenan únicamente de forma local en `%LOCALAPPDATA%\Chrona` (modo ejecutable) o `data/` (modo código fuente).
 
-## Verificación del ejecutable (`Chrona.exe`)
+## Verificación del paquete descargable (`Chrona-Windows-x64.zip`)
 
-Cada lanzamiento oficial en [GitHub Releases](https://github.com/Cru9/chrona/releases) es compilado automáticamente desde el código fuente público mediante GitHub Actions (`.github/workflows/release.yml`) e incluye un archivo `SHA256SUMS.txt` para verificar la integridad del binario:
+Cada lanzamiento oficial en [GitHub Releases](https://github.com/Cru9/chrona/releases) se compila automáticamente desde el código fuente público mediante GitHub Actions (`.github/workflows/release.yml`) en formato portátil `--onedir` (`Chrona-Windows-x64.zip`) e incluye `SHA256SUMS.txt` para verificar su integridad:
 
 ```powershell
-Get-FileHash .\Chrona.exe -Algorithm SHA256
+Get-FileHash .\Chrona-Windows-x64.zip -Algorithm SHA256
 ```
 
 ## Reportar una vulnerabilidad

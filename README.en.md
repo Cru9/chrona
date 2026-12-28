@@ -18,6 +18,10 @@ Built with **Python + PySide6 (Qt6)** · **100% offline** · **English / Spanish
 
 <br />
 
+[![Download Chrona for Windows](https://img.shields.io/badge/Download%20Chrona%20(Windows%20x64)-Chrona--Windows--x64.zip-E5A93C?style=for-the-badge&logo=windows&logoColor=111318)](https://github.com/Cru9/chrona/releases/latest/download/Chrona-Windows-x64.zip)
+
+<br />
+
 <img src="assets/screenshots/hero.png" alt="Chrona — Dark mode, light mode, and floating mini bar" width="100%" />
 
 </div>
@@ -51,15 +55,15 @@ Built with **Python + PySide6 (Qt6)** · **100% offline** · **English / Spanish
 
 ## Quick Download (Windows, No Python Required)
 
-1. Open the [**Latest Release**](https://github.com/Cru9/chrona/releases/latest) page.
-2. Download **`Chrona.exe`** (portable single-file executable, no installer needed).
-3. Optionally verify its checksum against `SHA256SUMS.txt`:
+1. Download the portable package directly from the latest release:
+   👉 [**Download `Chrona-Windows-x64.zip`**](https://github.com/Cru9/chrona/releases/latest/download/Chrona-Windows-x64.zip) *(or browse the [Releases](https://github.com/Cru9/chrona/releases/latest) page)*.
+2. Optionally verify its checksum against `SHA256SUMS.txt`:
    ```powershell
-   Get-FileHash .\Chrona.exe -Algorithm SHA256
+   Get-FileHash .\Chrona-Windows-x64.zip -Algorithm SHA256
    ```
-4. Double-click to launch. Settings, SQLite study history, and custom palettes are stored automatically under `%LOCALAPPDATA%\Chrona`.
+3. Extract the `.zip` anywhere and launch **`Chrona\Chrona.exe`** (no installer, fast startup). Settings, SQLite study history, and custom palettes are stored automatically under `%LOCALAPPDATA%\Chrona`.
 
-> **Windows Defender SmartScreen note:** `Chrona.exe` is built transparently from this public repository via GitHub Actions, without a commercial code-signing certificate. Windows may display *"Windows protected your PC"* on first launch — click **More info → Run anyway**, or build it locally from source below.
+> **Windows Defender SmartScreen note:** `Chrona-Windows-x64.zip` is built transparently from this public repository via GitHub Actions as a portable `--onedir` bundle (avoiding self-extracting binaries), without a commercial code-signing certificate. Windows may display *"Windows protected your PC"* on first launch — click **More info → Run anyway**, or build it locally from source below.
 
 ---
 
@@ -119,14 +123,14 @@ Drop any `.json` file into `palettes/` (or `%LOCALAPPDATA%\Chrona\palettes` when
 
 ---
 
-## Build Portable Executable (`.exe`)
+## Build Portable Windows Package
 
 ```powershell
 .\.venv\Scripts\pip install -r requirements-dev.txt
 .\build_exe.bat
 ```
 
-Generates `assets/chrona.ico`, builds **`dist\Chrona.exe`** via PyInstaller (`chrona.spec`), and prints its **SHA-256** checksum.
+Generates `assets/chrona.ico`, builds the portable **`dist\Chrona\Chrona.exe`** (`--onedir`) bundle via PyInstaller (`chrona.spec`), packages **`dist\Chrona-Windows-x64.zip`**, and prints its **SHA-256** checksum.
 
 ---
 

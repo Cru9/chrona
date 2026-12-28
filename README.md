@@ -18,6 +18,10 @@ Escrito en **Python + PySide6 (Qt6)** · **100% offline** · **Español / Inglé
 
 <br />
 
+[![Descargar Chrona para Windows](https://img.shields.io/badge/Descargar%20Chrona%20(Windows%20x64)-Chrona--Windows--x64.zip-E5A93C?style=for-the-badge&logo=windows&logoColor=111318)](https://github.com/Cru9/chrona/releases/latest/download/Chrona-Windows-x64.zip)
+
+<br />
+
 <img src="assets/screenshots/hero.png" alt="Chrona — Modo oscuro, modo claro y barra flotante mini" width="100%" />
 
 </div>
@@ -51,15 +55,15 @@ Escrito en **Python + PySide6 (Qt6)** · **100% offline** · **Español / Inglé
 
 ## Descarga rápida (Windows, sin instalar Python)
 
-1. Ve a la sección de [**Último lanzamiento (Releases)**](https://github.com/Cru9/chrona/releases/latest).
-2. Descarga **`Chrona.exe`** (ejecutable portátil de un solo archivo, sin instalador).
-3. Opcionalmente, verifica su integridad comparando con `SHA256SUMS.txt`:
+1. Descarga el paquete portátil directo desde el último lanzamiento:
+   👉 [**Descargar `Chrona-Windows-x64.zip`**](https://github.com/Cru9/chrona/releases/latest/download/Chrona-Windows-x64.zip) *(o abre la página de [Releases](https://github.com/Cru9/chrona/releases/latest))*.
+2. Opcionalmente, verifica su integridad comparando con `SHA256SUMS.txt`:
    ```powershell
-   Get-FileHash .\Chrona.exe -Algorithm SHA256
+   Get-FileHash .\Chrona-Windows-x64.zip -Algorithm SHA256
    ```
-4. Haz doble clic para abrirlo. Tus ajustes, historial SQLite y paletas personalizadas se guardan automáticamente en `%LOCALAPPDATA%\Chrona`.
+3. Descomprime el `.zip` donde prefieras y ejecuta **`Chrona\Chrona.exe`** (sin instalador y con arranque instantáneo). Tus ajustes, historial SQLite y paletas personalizadas se guardan automáticamente en `%LOCALAPPDATA%\Chrona`.
 
-> **Nota sobre Windows Defender SmartScreen:** `Chrona.exe` se compila directamente desde este repositorio público mediante GitHub Actions, pero no cuenta con un certificado comercial de firma de código. Por ello, Windows puede mostrar *"Windows protegió su PC"* la primera vez: pulsa **Más información → Ejecutar de todas formas**, o compila el ejecutable tú mismo en 1 minuto siguiendo la sección de abajo.
+> **Nota sobre Windows Defender SmartScreen:** `Chrona-Windows-x64.zip` se compila directamente desde este repositorio público mediante GitHub Actions en formato portátil (`--onedir`, evitando binarios autodescomprimibles), pero al ser un proyecto open-source sin firma comercial de código, Windows puede mostrar *"Windows protegió su PC"* la primera vez: pulsa **Más información → Ejecutar de todas formas**, o compílalo tú mismo en 1 minuto siguiendo la sección de abajo.
 
 ---
 
@@ -124,7 +128,7 @@ Puedes crear tus propios estilos añadiendo cualquier archivo `.json` dentro de 
 
 ---
 
-## Compilar ejecutable portátil (`.exe`)
+## Compilar paquete portátil para Windows
 
 Instala las dependencias de desarrollo y ejecuta el script de compilación:
 
@@ -133,7 +137,7 @@ Instala las dependencias de desarrollo y ejecuta el script de compilación:
 .\build_exe.bat
 ```
 
-Esto regenera el icono multi-resolución (`assets/chrona.ico`), compila **`dist\Chrona.exe`** con PyInstaller usando `chrona.spec` e imprime su hash **SHA-256**.
+Esto regenera el icono multi-resolución (`assets/chrona.ico`), compila la carpeta portátil **`dist\Chrona\Chrona.exe`** en modo `--onedir` usando `chrona.spec`, empaqueta **`dist\Chrona-Windows-x64.zip`** e imprime su hash **SHA-256**.
 
 ---
 
@@ -147,7 +151,7 @@ $env:QT_QPA_PLATFORM = "offscreen"
 ```text
 chrona/
 ├── main.py                    # Punto de entrada y guardia de instancia única
-├── chrona.spec                # Especificación PyInstaller (ejecutable único)
+├── chrona.spec                # Especificación PyInstaller (paquete portátil --onedir)
 ├── chrona_timer/
 │   ├── timer_engine.py        # Motor de sesiones sin deriva (time.monotonic)
 │   ├── themes.py              # 12 paletas originales y constructor QSS

@@ -1,6 +1,6 @@
 [project]
 name = "chrona"
-version = "1.0.0"
+version = "1.0.1"
 description = "Minimalist precision desktop focus & study timer for Windows built with Python and PySide6."
 readme = "README.md"
 license = { file = "LICENSE" }

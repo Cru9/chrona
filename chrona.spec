@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""PyInstaller build specification for Chrona.exe (single-file windowed Windows executable)."""
+"""PyInstaller build specification for Chrona portable onedir Windows bundle."""
 
 from pathlib import Path
 
@@ -42,16 +42,13 @@ pyz = PYZ(a.pure)
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
-    a.datas,
     [],
+    exclude_binaries=True,
     name="Chrona",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=False,
-    upx_exclude=[],
-    runtime_tmpdir=None,
     console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
@@ -60,4 +57,14 @@ exe = EXE(
     entitlements_file=None,
     icon=str(ROOT / "assets" / "chrona.ico"),
     version=str(ROOT / "assets" / "version_info.txt"),
+)
+
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=False,
+    upx_exclude=[],
+    name="Chrona",
 )
