@@ -105,7 +105,9 @@ class TimersPanel(QWidget):
             btn.setProperty("class", "ChipBtn")
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             btn.clicked.connect(
-                lambda checked=False, f=fm, s=sm, l=lm, r=rc: self._apply_preset(f, s, l, r)
+                lambda checked=False, focus=fm, short=sm, long_b=lm, rounds=rc: self._apply_preset(
+                    focus, short, long_b, rounds
+                )
             )
             preset_grid.addWidget(btn, idx // 2, idx % 2)
             self._preset_btns.append(btn)
