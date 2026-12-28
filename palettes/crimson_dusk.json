@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Crimson Dusk",
+  "palette": {
+    "canvas": "#181216",
+    "surface": "#221A20",
+    "elevated": "#2E232B",
+    "border": "#453540",
+    "text_primary": "#FAF0F4",
+    "text_secondary": "#C7B2BD",
+    "text_muted": "#8A7280",
+    "accent": "#F43F5E",
+    "phase_focus": "#F43F5E",
+    "phase_short": "#10B981",
+    "phase_long": "#6366F1"
+  }
+}

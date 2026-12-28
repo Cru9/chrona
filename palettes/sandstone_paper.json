@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Sandstone Paper",
+  "palette": {
+    "canvas": "#F6F2EB",
+    "surface": "#EAE3D7",
+    "elevated": "#FDFBF7",
+    "border": "#D6CCBC",
+    "text_primary": "#221E1A",
+    "text_secondary": "#5E564C",
+    "text_muted": "#91877A",
+    "accent": "#C85A3A",
+    "phase_focus": "#C85A3A",
+    "phase_short": "#2F855A",
+    "phase_long": "#2B6CB0"
+  }
+}

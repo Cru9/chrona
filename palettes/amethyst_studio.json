@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Amethyst Studio",
+  "palette": {
+    "canvas": "#16121F",
+    "surface": "#1F192B",
+    "elevated": "#2A223B",
+    "border": "#403459",
+    "text_primary": "#F5F0FF",
+    "text_secondary": "#BDB0D6",
+    "text_muted": "#7E7099",
+    "accent": "#C084FC",
+    "phase_focus": "#C084FC",
+    "phase_short": "#4ADE80",
+    "phase_long": "#60A5FA"
+  }
+}

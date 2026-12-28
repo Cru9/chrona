@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Arctic Graphite",
+  "palette": {
+    "canvas": "#171A1F",
+    "surface": "#20242B",
+    "elevated": "#2A303A",
+    "border": "#3C4452",
+    "text_primary": "#F3F6FA",
+    "text_secondary": "#AEB7C4",
+    "text_muted": "#717B8A",
+    "accent": "#38BDF8",
+    "phase_focus": "#38BDF8",
+    "phase_short": "#4ADE80",
+    "phase_long": "#A78BFA"
+  }
+}

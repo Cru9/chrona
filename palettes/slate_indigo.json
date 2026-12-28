@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Slate Indigo",
+  "palette": {
+    "canvas": "#131722",
+    "surface": "#1B2130",
+    "elevated": "#252D40",
+    "border": "#36415C",
+    "text_primary": "#F1F5F9",
+    "text_secondary": "#A8B5CC",
+    "text_muted": "#6B7A96",
+    "accent": "#818CF8",
+    "phase_focus": "#818CF8",
+    "phase_short": "#2DD4BF",
+    "phase_long": "#38BDF8"
+  }
+}

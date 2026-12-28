@@ -1,0 +1,23 @@
+name: Sugerencia o Nueva Paleta / Feature & Palette Request
+description: Propón una mejora, nueva función o paleta visual personalizada para Chrona.
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo de propuesta
+      options:
+        - Nueva funcionalidad
+        - Nueva paleta visual (chrona_palette_v1)
+        - Mejora de interfaz / UX
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Detalles de la propuesta
+      description: Describe tu idea o pega el JSON de tu paleta personalizada.
+    validations:
+      required: true

@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Emerald Study",
+  "palette": {
+    "canvas": "#0E1715",
+    "surface": "#15221F",
+    "elevated": "#1D2F2B",
+    "border": "#2B443E",
+    "text_primary": "#ECFDF5",
+    "text_secondary": "#9FC2B6",
+    "text_muted": "#63877C",
+    "accent": "#34D399",
+    "phase_focus": "#34D399",
+    "phase_short": "#FBBF24",
+    "phase_long": "#38BDF8"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Warm Amber",
+  "palette": {
+    "canvas": "#161411",
+    "surface": "#201D18",
+    "elevated": "#2B2720",
+    "border": "#403A2F",
+    "text_primary": "#FAF6EE",
+    "text_secondary": "#C9BEAD",
+    "text_muted": "#8A7F6E",
+    "accent": "#F59E0B",
+    "phase_focus": "#F59E0B",
+    "phase_short": "#84CC16",
+    "phase_long": "#60A5FA"
+  }
+}

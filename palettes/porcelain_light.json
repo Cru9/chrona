@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Porcelain Light",
+  "palette": {
+    "canvas": "#F7F8FA",
+    "surface": "#ECEEF3",
+    "elevated": "#FFFFFF",
+    "border": "#D3D8E3",
+    "text_primary": "#181C24",
+    "text_secondary": "#525B6E",
+    "text_muted": "#8590A6",
+    "accent": "#4F46E5",
+    "phase_focus": "#4F46E5",
+    "phase_short": "#059669",
+    "phase_long": "#2563EB"
+  }
+}

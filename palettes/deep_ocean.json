@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Deep Ocean",
+  "palette": {
+    "canvas": "#0B1522",
+    "surface": "#112033",
+    "elevated": "#182C45",
+    "border": "#274163",
+    "text_primary": "#EEF6FF",
+    "text_secondary": "#9DB8D6",
+    "text_muted": "#627E9E",
+    "accent": "#22D3EE",
+    "phase_focus": "#22D3EE",
+    "phase_short": "#34D399",
+    "phase_long": "#F59E0B"
+  }
+}

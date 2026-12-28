@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Sage Mist Light",
+  "palette": {
+    "canvas": "#F1F5F3",
+    "surface": "#E3ECE8",
+    "elevated": "#FAFCFB",
+    "border": "#C8D7D1",
+    "text_primary": "#172420",
+    "text_secondary": "#4B635B",
+    "text_muted": "#7B948B",
+    "accent": "#0F766E",
+    "phase_focus": "#0F766E",
+    "phase_short": "#B45309",
+    "phase_long": "#1D4ED8"
+  }
+}

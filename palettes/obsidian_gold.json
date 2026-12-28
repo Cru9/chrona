@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Obsidian Gold",
+  "palette": {
+    "canvas": "#111318",
+    "surface": "#181C24",
+    "elevated": "#222733",
+    "border": "#303747",
+    "text_primary": "#F4F5F7",
+    "text_secondary": "#B2B9C8",
+    "text_muted": "#6E778B",
+    "accent": "#E5A93C",
+    "phase_focus": "#E5A93C",
+    "phase_short": "#34D399",
+    "phase_long": "#60A5FA"
+  }
+}

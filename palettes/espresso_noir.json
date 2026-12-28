@@ -1,0 +1,17 @@
+{
+  "schema": "chrona_palette_v1",
+  "name": "Espresso Noir",
+  "palette": {
+    "canvas": "#171311",
+    "surface": "#211B18",
+    "elevated": "#2C2420",
+    "border": "#41352F",
+    "text_primary": "#F5EFEA",
+    "text_secondary": "#C4B5AB",
+    "text_muted": "#87776D",
+    "accent": "#E07A5F",
+    "phase_focus": "#E07A5F",
+    "phase_short": "#81B29A",
+    "phase_long": "#F2CC8F"
+  }
+}
