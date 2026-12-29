@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QMenu,
+    QMessageBox,
     QPushButton,
     QStackedWidget,
     QSystemTrayIcon,
@@ -181,6 +182,7 @@ class ChronaWindow(QWidget):
 
         self._progress_panel = ProgressPanel(self._settings, self._store)
         self._progress_panel.export_requested.connect(self._on_export_csv)
+        self._progress_panel.clear_history_requested.connect(self._on_clear_history)
         self._stack.addWidget(self._progress_panel)
 
         self._settings_panel = SettingsPanel(self._settings)
@@ -748,6 +750,33 @@ class ChronaWindow(QWidget):
             return
         rows = self._store.export_csv(Path(file_path), lang=lang)
         self._progress_panel.show_export_note(f"{tr(lang, 'export_done')} ({rows})")
+
+    def _on_clear_history(self) -> None:
+        lang = self._settings.language
+        box = QMessageBox(self)
+        box.setWindowTitle(tr(lang, "clear_history_title"))
+        box.setText(tr(lang, "clear_history_confirm"))
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setStyleSheet(self.styleSheet())
+
+        btn_cancel = box.addButton(tr(lang, "cancel"), QMessageBox.ButtonRole.RejectRole)
+        btn_delete = box.addButton(tr(lang, "confirm_delete"), QMessageBox.ButtonRole.DestructiveRole)
+        box.setDefaultButton(btn_cancel)
+        box.setEscapeButton(btn_cancel)
+        box.exec()
+
+        if box.clickedButton() is not btn_delete:
+            return
+        self._clear_history_confirmed()
+
+    def _clear_history_confirmed(self) -> int:
+        lang = self._settings.language
+        removed = self._store.clear_all()
+        self._refresh_cached_stats(force=True)
+        self._progress_panel.refresh(self._palette)
+        self._progress_panel.show_export_note(f"{tr(lang, 'clear_history_done')} ({removed})")
+        self._refresh_clock_visuals()
+        return removed
 
     # ------------------------------------------------------------------
     # Mini Bar & Tray

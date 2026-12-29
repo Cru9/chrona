@@ -362,6 +362,7 @@ def build_app_stylesheet(pal: ColorPalette, phase_color: str) -> str:
     cta_hover = blend_hex(phase_color, "#FFFFFF" if not pal.is_light() else "#000000", 0.12)
     cta_press = blend_hex(phase_color, "#000000", 0.12)
     tooltip_bg = blend_hex(pal.canvas, "#000000", 0.2) if not pal.is_light() else pal.elevated
+    danger_fg = "#DC2626" if pal.is_light() else "#F87171"
 
     return f"""
     QWidget {{
@@ -581,6 +582,49 @@ def build_app_stylesheet(pal: ColorPalette, phase_color: str) -> str:
         padding: 8px 12px;
     }}
     QPushButton.ActionBtn:hover {{
+        border-color: {phase_color};
+        background-color: {hex_to_rgba_str(phase_color, 0.14)};
+    }}
+
+    QPushButton.DangerBtn {{
+        background-color: {pal.surface};
+        border: 1px solid rgba(239, 68, 68, 0.45);
+        border-radius: 9px;
+        color: {danger_fg};
+        font-size: 12px;
+        font-weight: 600;
+        padding: 8px 12px;
+    }}
+    QPushButton.DangerBtn:hover {{
+        border-color: #EF4444;
+        background-color: rgba(239, 68, 68, 0.14);
+    }}
+    QPushButton.DangerBtn:disabled {{
+        border-color: {hex_to_rgba_str(pal.border, 0.32)};
+        color: {pal.text_muted};
+        background-color: {pal.surface};
+    }}
+
+    QMessageBox {{
+        background-color: {pal.canvas};
+        color: {pal.text_primary};
+    }}
+    QMessageBox QLabel {{
+        color: {pal.text_primary};
+        font-size: 12px;
+        background: transparent;
+    }}
+    QMessageBox QPushButton {{
+        background-color: {pal.surface};
+        border: 1px solid {hex_to_rgba_str(pal.border, 0.55)};
+        border-radius: 8px;
+        color: {pal.text_primary};
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 14px;
+        min-width: 76px;
+    }}
+    QMessageBox QPushButton:hover {{
         border-color: {phase_color};
         background-color: {hex_to_rgba_str(phase_color, 0.14)};
     }}

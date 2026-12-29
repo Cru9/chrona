@@ -179,6 +179,14 @@ class TestHistoryAndAudio(unittest.TestCase):
             self.assertEqual(len(all_entries), 4)
             self.assertTrue(any(e.phase == "short_break" for e in all_entries))
 
+            removed = store.clear_all()
+            self.assertEqual(removed, 4)
+            self.assertEqual(store.get_today_summary(today), (0, 0))
+            self.assertEqual(store.get_total_summary(), (0, 0))
+            self.assertEqual(store.get_current_streak(today), 0)
+            self.assertEqual(store.get_heatmap_data(weeks=4, today=today), {})
+            self.assertEqual(store.get_recent_entries(limit=10, include_breaks=True), [])
+
     def test_streak_yesterday_alive_and_broken_streak_zero(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             store = StudyHistoryStore(Path(td) / "streak.db")
@@ -328,6 +336,14 @@ class TestHeadlessUiPerformance(unittest.TestCase):
                 self.assertEqual(win._store.get_today_summary(), (1, 25))
                 self.assertEqual(win._cached_today_mins, 25)
                 self.assertEqual(win._cached_streak, 1)
+                self.assertTrue(win._progress_panel._btn_clear.isEnabled())
+
+                removed = win._clear_history_confirmed()
+                self.assertEqual(removed, 1)
+                self.assertEqual(win._store.get_today_summary(), (0, 0))
+                self.assertEqual(win._cached_today_mins, 0)
+                self.assertEqual(win._cached_streak, 0)
+                self.assertFalse(win._progress_panel._btn_clear.isEnabled())
             finally:
                 win._audio.stop()
                 win._force_quit = True

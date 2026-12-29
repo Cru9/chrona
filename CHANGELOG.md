@@ -3,6 +3,11 @@
 Todos los cambios relevantes de **Chrona** se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-28
+
+### Añadido
+- Botón **"Borrar historial"** en el panel *Progreso* con diálogo de confirmación (bilingüe ES / EN) para limpiar el historial SQLite y reiniciar estadísticas/racha con un clic.
+
 ## [1.0.2] - 2026-12-28
 
 ### Corregido

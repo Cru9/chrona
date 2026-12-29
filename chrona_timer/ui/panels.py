@@ -272,6 +272,7 @@ class ProgressPanel(QWidget):
     """Study progress KPIs, 19-week consistency grid, recent entries, and CSV export."""
 
     export_requested = Signal()
+    clear_history_requested = Signal()
 
     def __init__(self, settings: Settings, store: StudyHistoryStore, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -332,6 +333,12 @@ class ProgressPanel(QWidget):
         self._btn_export.clicked.connect(self.export_requested.emit)
         layout.addWidget(self._btn_export)
 
+        self._btn_clear = QPushButton()
+        self._btn_clear.setProperty("class", "DangerBtn")
+        self._btn_clear.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._btn_clear.clicked.connect(self.clear_history_requested.emit)
+        layout.addWidget(self._btn_clear)
+
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.addWidget(_wrap_scroll(container))
@@ -366,6 +373,7 @@ class ProgressPanel(QWidget):
         self._activity_lbl.setText(tr(lang, "activity_label"))
         self._recent_lbl.setText(tr(lang, "recent_sessions"))
         self._btn_export.setText(tr(lang, "export_csv"))
+        self._btn_clear.setText(tr(lang, "clear_history"))
 
         today_c, today_m = self._store.get_today_summary()
         total_c, total_m = self._store.get_total_summary()
@@ -394,6 +402,7 @@ class ProgressPanel(QWidget):
                 w.deleteLater()
 
         entries = self._store.get_recent_entries(limit=8, include_breaks=True)
+        self._btn_clear.setEnabled(bool(entries))
         if not entries:
             empty = QLabel(tr(lang, "no_sessions"))
             empty.setProperty("class", "SubtleText")

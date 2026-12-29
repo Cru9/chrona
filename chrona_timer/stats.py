@@ -195,6 +195,12 @@ class StudyHistoryStore:
             )
         return entries
 
+    def clear_all(self) -> int:
+        """Delete all recorded study blocks and return the number of removed rows."""
+        with self._connect() as conn:
+            cursor = conn.execute("DELETE FROM study_blocks")
+            return int(cursor.rowcount if cursor.rowcount is not None else 0)
+
     @staticmethod
     def _sanitize_csv_cell(value: str) -> str:
         """Prevent spreadsheet formula injection when exported CSV is opened in Excel."""
