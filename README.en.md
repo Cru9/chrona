@@ -18,7 +18,11 @@ Built with **Python + PySide6 (Qt6)** · **100% offline** · **English / Spanish
 
 <br />
 
-[![Download Chrona for Windows](https://img.shields.io/badge/Download%20Chrona%20(Windows%20x64)-Chrona--Windows--x64.zip-E5A93C?style=for-the-badge&logo=windows&logoColor=111318)](https://github.com/Cru9/chrona/releases/latest/download/Chrona-Windows-x64.zip)
+<a href="https://github.com/Cru9/chrona/releases/latest/download/Chrona-Windows-x64.zip">
+  <img src="https://img.shields.io/badge/Download%20Chrona-Windows%20x64%20ZIP-E5A93C?style=for-the-badge&labelColor=181C24" alt="Download Chrona-Windows-x64.zip" height="36" />
+</a>
+
+<sub>Direct portable download, no Python required · <a href="https://github.com/Cru9/chrona/releases/latest">Release notes &amp; SHA-256</a></sub>
 
 <br />
 
