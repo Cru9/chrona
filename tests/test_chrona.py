@@ -15,7 +15,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from chrona_timer import __version__
-from chrona_timer.audio import synthesize_chime
+from chrona_timer.audio import AudioEngine, synthesize_chime
 from chrona_timer.config import PROJECT_ROOT, Settings, load_settings, save_settings
 from chrona_timer.i18n import TRANSLATIONS
 from chrona_timer.single_instance import SingleInstanceGuard
@@ -173,6 +173,12 @@ class TestHistoryAndAudio(unittest.TestCase):
             self.assertEqual(store.export_csv(csv_path, lang="es"), 4)
             self.assertTrue(csv_path.exists())
 
+            focus_only = store.get_recent_entries(limit=10, include_breaks=False)
+            all_entries = store.get_recent_entries(limit=10, include_breaks=True)
+            self.assertEqual(len(focus_only), 3)
+            self.assertEqual(len(all_entries), 4)
+            self.assertTrue(any(e.phase == "short_break" for e in all_entries))
+
     def test_streak_yesterday_alive_and_broken_streak_zero(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             store = StudyHistoryStore(Path(td) / "streak.db")
@@ -208,6 +214,23 @@ class TestHistoryAndAudio(unittest.TestCase):
                 self.assertTrue(wav.startswith(b"RIFF"))
                 self.assertIn(b"WAVE", wav[:16])
                 self.assertGreater(len(wav), 1000)
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows-only winsound playback check")
+    def test_audio_engine_plays_async_without_runtime_error(self) -> None:
+        import winsound
+
+        with tempfile.TemporaryDirectory() as td:
+            engine = AudioEngine(cache_dir=Path(td))
+            with patch.object(winsound, "PlaySound", wraps=winsound.PlaySound) as spy_play:
+                started = engine.play("bell", "focus_done", 75)
+                self.assertTrue(started)
+                self.assertGreaterEqual(spy_play.call_count, 1)
+                wav_arg, flags = spy_play.call_args_list[0][0]
+                self.assertTrue(Path(wav_arg).exists())
+                self.assertTrue(bool(flags & winsound.SND_FILENAME))
+                self.assertTrue(bool(flags & winsound.SND_ASYNC))
+                self.assertFalse(bool(flags & winsound.SND_MEMORY))
+                engine.stop()
 
 
 class TestLocalizationReleaseAndSingleInstance(unittest.TestCase):
@@ -288,7 +311,25 @@ class TestHeadlessUiPerformance(unittest.TestCase):
                     self.assertEqual(spy_today.call_count, 0)
                     self.assertEqual(spy_streak.call_count, 0)
                     self.assertEqual(spy_qss.call_count, 0)
+
+                # Verify completing a focus block persists to SQLite and refreshes KPIs
+                from chrona_timer.timer_engine import CompletionEvent
+
+                win._subject_input.setText("Calculo")
+                win._handle_completion(
+                    CompletionEvent(
+                        completed_phase=Phase.FOCUS,
+                        duration_minutes=25,
+                        next_phase=Phase.SHORT_BREAK,
+                        next_cycle_index=1,
+                        auto_started=False,
+                    )
+                )
+                self.assertEqual(win._store.get_today_summary(), (1, 25))
+                self.assertEqual(win._cached_today_mins, 25)
+                self.assertEqual(win._cached_streak, 1)
             finally:
+                win._audio.stop()
                 win._force_quit = True
                 win._timer.stop()
                 win._mini.close()

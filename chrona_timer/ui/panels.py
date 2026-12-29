@@ -287,6 +287,11 @@ class ProgressPanel(QWidget):
         self._header.setProperty("class", "SectionTitle")
         layout.addWidget(self._header)
 
+        self._focus_note = QLabel()
+        self._focus_note.setProperty("class", "SubtleText")
+        self._focus_note.setWordWrap(True)
+        layout.addWidget(self._focus_note)
+
         kpi_row = QHBoxLayout()
         kpi_row.setSpacing(8)
         self._today_t, self._today_v, self._today_s = self._make_kpi(kpi_row)
@@ -354,6 +359,7 @@ class ProgressPanel(QWidget):
     def refresh(self, pal: ColorPalette) -> None:
         lang = self._settings.language
         self._header.setText(tr(lang, "stats_header"))
+        self._focus_note.setText(tr(lang, "stats_focus_note"))
         self._today_t.setText(tr(lang, "stat_today"))
         self._streak_t.setText(tr(lang, "stat_streak"))
         self._total_t.setText(tr(lang, "stat_total"))
@@ -387,7 +393,7 @@ class ProgressPanel(QWidget):
                 w.setParent(None)
                 w.deleteLater()
 
-        entries = self._store.get_recent_entries(limit=8)
+        entries = self._store.get_recent_entries(limit=8, include_breaks=True)
         if not entries:
             empty = QLabel(tr(lang, "no_sessions"))
             empty.setProperty("class", "SubtleText")
@@ -396,13 +402,34 @@ class ProgressPanel(QWidget):
             empty.setContentsMargins(8, 12, 8, 12)
             self._recent_box.addWidget(empty)
         else:
+            phase_labels = {
+                "focus": tr(lang, "pill_focus"),
+                "short_break": tr(lang, "pill_short"),
+                "long_break": tr(lang, "pill_long"),
+            }
             for rec in entries:
                 card = QFrame()
                 card.setProperty("class", "SurfaceCard")
                 rl = QHBoxLayout(card)
                 rl.setContentsMargins(12, 7, 12, 7)
-                left = QLabel(rec.subject if rec.subject else tr(lang, "pill_focus"))
-                left.setStyleSheet(f"color: {pal.text_primary}; font-size: 12px; font-weight: 500; background: transparent;")
+                rl.setSpacing(8)
+
+                dot = QLabel("●")
+                dot.setStyleSheet(
+                    f"color: {pal.phase_color(rec.phase)}; font-size: 9px; background: transparent;"
+                )
+                rl.addWidget(dot)
+
+                phase_tag = phase_labels.get(rec.phase, tr(lang, "pill_focus"))
+                title_text = (
+                    f"{rec.subject} · {phase_tag}"
+                    if rec.subject and rec.phase != "focus"
+                    else (rec.subject if rec.subject else phase_tag)
+                )
+                left = QLabel(title_text)
+                left.setStyleSheet(
+                    f"color: {pal.text_primary}; font-size: 12px; font-weight: 500; background: transparent;"
+                )
                 right = QLabel(f"{rec.duration_minutes}m · {rec.completed_at.strftime('%d/%m %H:%M')}")
                 right.setProperty("class", "SubtleText")
                 rl.addWidget(left, 1)
@@ -439,6 +466,11 @@ class SettingsPanel(QWidget):
         self._header = QLabel()
         self._header.setProperty("class", "SectionTitle")
         layout.addWidget(self._header)
+
+        self._focus_note = QLabel()
+        self._focus_note.setProperty("class", "SubtleText")
+        self._focus_note.setWordWrap(True)
+        layout.addWidget(self._focus_note)
 
         toggle_card = QFrame()
         toggle_card.setProperty("class", "SurfaceCard")

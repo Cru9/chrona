@@ -158,18 +158,25 @@ class StudyHistoryStore:
                 continue
         return result
 
-    def get_recent_entries(self, limit: int = 12) -> list[StudyEntry]:
+    def get_recent_entries(self, limit: int = 12, *, include_breaks: bool = False) -> list[StudyEntry]:
+        query = (
+            """
+            SELECT id, completed_at, phase, duration_minutes, subject
+            FROM study_blocks
+            ORDER BY completed_at DESC, id DESC
+            LIMIT ?
+            """
+            if include_breaks
+            else """
+            SELECT id, completed_at, phase, duration_minutes, subject
+            FROM study_blocks
+            WHERE phase = 'focus'
+            ORDER BY completed_at DESC, id DESC
+            LIMIT ?
+            """
+        )
         with self._connect() as conn:
-            rows = conn.execute(
-                """
-                SELECT id, completed_at, phase, duration_minutes, subject
-                FROM study_blocks
-                WHERE phase = 'focus'
-                ORDER BY completed_at DESC, id DESC
-                LIMIT ?
-                """,
-                (limit,),
-            ).fetchall()
+            rows = conn.execute(query, (limit,)).fetchall()
 
         entries: list[StudyEntry] = []
         for row_id, ts_str, phase, mins, subj in rows:

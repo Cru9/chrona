@@ -3,6 +3,12 @@
 Todos los cambios relevantes de **Chrona** se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-28
+
+### Corregido
+- **Sonido en Windows (`.exe` y código fuente):** reemplazado `winsound.PlaySound(..., SND_MEMORY | SND_ASYNC)` (que CPython rechazaba silenciosamente con `RuntimeError: Cannot play asynchronously from memory`) por reproducción asíncrona mediante archivos WAV temporales en caché (`SND_FILENAME | SND_ASYNC`) con respaldo en hilo secundario.
+- **Claridad en el panel Progreso:** el historial reciente ahora muestra todos los bloques completados (Enfoque, Descanso corto y Pausa larga) con indicador de fase por color, además de una nota explícita indicando que las métricas y la racha se calculan con bloques de Enfoque completados.
+
 ## [1.0.1] - 2026-12-28
 
 ### Cambiado

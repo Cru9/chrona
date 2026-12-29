@@ -6,8 +6,11 @@ import io
 import math
 import struct
 import sys
+import tempfile
+import threading
 import wave
 from functools import lru_cache
+from pathlib import Path
 
 if sys.platform == "win32":
     import winsound
@@ -174,17 +177,64 @@ def synthesize_chime(profile: str, event: str, volume_bucket: int) -> bytes:
 
 
 class AudioEngine:
-    """Asynchronous Windows WAV chime playback."""
+    """Asynchronous Windows WAV chime playback via cached temp WAV files."""
 
-    def play(self, profile: str, event: str, volume: int) -> None:
-        if volume <= 0 or winsound is None:
+    def __init__(self, cache_dir: Path | None = None) -> None:
+        self._cache_dir = cache_dir or (Path(tempfile.gettempdir()) / "chrona_audio_v1")
+        self._lock = threading.Lock()
+
+    def _cached_wav_path(self, profile: str, event: str, bucket: int, wav_bytes: bytes) -> Path:
+        safe_profile = "".join(ch for ch in profile if ch.isalnum() or ch == "_") or "bell"
+        safe_event = "".join(ch for ch in event if ch.isalnum() or ch == "_") or "done"
+        target = self._cache_dir / f"{safe_profile}_{safe_event}_{bucket}.wav"
+        if target.exists() and target.stat().st_size == len(wav_bytes):
+            return target
+
+        with self._lock:
+            self._cache_dir.mkdir(parents=True, exist_ok=True)
+            if not target.exists() or target.stat().st_size != len(wav_bytes):
+                tmp = target.with_suffix(f".{threading.get_ident()}.tmp")
+                tmp.write_bytes(wav_bytes)
+                tmp.replace(target)
+        return target
+
+    def stop(self) -> None:
+        if winsound is None:
             return
-        bucket = max(5, min(100, int(round(volume / 5.0) * 5)))
-        wav_bytes = synthesize_chime(profile, event, bucket)
         try:
-            winsound.PlaySound(
-                wav_bytes,
-                winsound.SND_MEMORY | winsound.SND_ASYNC | winsound.SND_NODEFAULT,
-            )
+            winsound.PlaySound(None, winsound.SND_PURGE)
         except RuntimeError:
             pass
+
+    def play(self, profile: str, event: str, volume: int) -> bool:
+        """Play a synthesized chime asynchronously on Windows. Returns True if playback started."""
+        if volume <= 0 or winsound is None:
+            return False
+        bucket = max(5, min(100, int(round(volume / 5.0) * 5)))
+        wav_bytes = synthesize_chime(profile, event, bucket)
+
+        # CPython's winsound.PlaySound rejects SND_MEMORY | SND_ASYNC with RuntimeError.
+        # Playing from a cached temp WAV file with SND_FILENAME | SND_ASYNC is truly
+        # non-blocking, interruptible, and avoids spawning threads on every tick.
+        try:
+            wav_path = self._cached_wav_path(profile, event, bucket, wav_bytes)
+            winsound.PlaySound(
+                str(wav_path),
+                winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT,
+            )
+            return True
+        except (OSError, RuntimeError):
+            pass
+
+        # Fallback: play synchronously from memory on a daemon thread so the UI never blocks.
+        def _play_sync() -> None:
+            try:
+                winsound.PlaySound(
+                    wav_bytes,
+                    winsound.SND_MEMORY | winsound.SND_NODEFAULT,
+                )
+            except RuntimeError:
+                pass
+
+        threading.Thread(target=_play_sync, daemon=True).start()
+        return True
